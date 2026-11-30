@@ -6,7 +6,9 @@ import {
 } from './types';
 import { storageService } from './services/storageService';
 import { supabaseService } from './services/supabaseService';
-import { AUTHORIZED_USER, CATEGORIES, APP_CREDENTIALS } from './constants';
+import { CATEGORIES } from './constants';
+import { supabase } from './services/supabaseClient';
+import { ImportExcelView } from './components/ImportExcelView';
 import { QRGenerator } from './components/QRGenerator';
 import { SignaturePad } from './components/SignaturePad';
 
@@ -147,6 +149,9 @@ const Layout: React.FC<{ children: React.ReactNode, user: User | null, onLogout:
             <p className="text-xs font-bold text-slate-900">Tienda</p>
             <p className="text-[10px] text-indigo-400 uppercase tracking-tighter">Sesión Activa</p>
           </div>
+          <Link to="/import" title="Importar Excel" className="p-2 text-slate-400 hover:text-emerald-600 transition-colors">
+            <i className="fas fa-file-excel"></i>
+          </Link>
           <button onClick={onLogout} className="p-2 text-slate-400 hover:text-red-500 transition-colors">
             <i className="fas fa-sign-out-alt"></i>
           </button>
@@ -178,19 +183,20 @@ const LoginView: React.FC<{ onLogin: (user: User) => void }> = ({ onLogin }) => 
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
     setLoading(true);
-
-    setTimeout(() => {
-      if (email.toLowerCase() === APP_CREDENTIALS.email.toLowerCase() && password === APP_CREDENTIALS.password) {
-        onLogin(AUTHORIZED_USER);
-      } else {
-        setError('Correo o contraseña incorrectos.');
-        setLoading(false);
-      }
-    }, 800);
+    const { data, error: authError } = await supabase.auth.signInWithPassword({
+      email: email.trim().toLowerCase(),
+      password
+    });
+    if (authError || !data.user) {
+      setError('Correo o contraseña incorrectos.');
+      setLoading(false);
+      return;
+    }
+    onLogin({ id: data.user.id, name: data.user.email || 'Usuario' });
   };
 
   return (
@@ -1761,6 +1767,13 @@ export default function App() {
     storageService.setCurrentUser(user);
   }, [user]);
 
+  // La sesión válida es la de Supabase Auth; si no existe, se pide iniciar sesión.
+  useEffect(() => {
+    void supabase.auth.getSession().then(({ data }) => {
+      if (!data.session) setUser(null);
+    });
+  }, []);
+
   useEffect(() => {
     void loadData();
   }, []);
@@ -2218,7 +2231,7 @@ export default function App() {
 
   return (
     <HashRouter>
-      <Layout user={user} onLogout={() => setUser(null)}>
+      <Layout user={user} onLogout={() => { void supabase.auth.signOut(); setUser(null); }}>
         {isLoading ? (
           <div className="py-20 text-center text-slate-400">Cargando datos...</div>
         ) : loadError ? (
@@ -2272,6 +2285,7 @@ export default function App() {
             <Route path="/scan" element={<ScannerWrapper />} />
             <Route path="/logs" element={<LogsView logs={logs} />} />
             <Route path="/reports" element={<ReportsView logs={logs} products={products} orders={orders} />} />
+            <Route path="/import" element={<ImportExcelView onImported={loadData} />} />
             <Route path="/amazon" element={<AmazonRouteWrapper products={products} onTransfer={transferToAmazon} onSale={recordAmazonSale} onEnable={enableAmazon} onCreate={createAmazonProduct} />} />
           </Routes>
         )}
