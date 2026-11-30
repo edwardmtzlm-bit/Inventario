@@ -13,7 +13,7 @@
 
   <groupId>mx.horaciomarchand</groupId>
   <artifactId>importador</artifactId>
-  <version>0.1.0-beta</version>
+  <version>1.0.0</version>
   <name>importador</name>
   <description>Servicio REST para importar el inventario de Excel a la base de datos del sistema de inventario</description>
 

@@ -1,0 +1,27 @@
+name: Release - JAR del importador
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configurar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+      - name: Ejecutar pruebas y empaquetar JAR
+        run: mvn -B -f importador/pom.xml package
+      - name: Publicar release con el JAR
+        uses: softprops/action-gh-release@v2
+        with:
+          files: importador/target/importador-*.jar
+          generate_release_notes: true
