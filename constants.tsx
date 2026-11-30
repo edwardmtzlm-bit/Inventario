@@ -8,14 +8,4 @@ export const INITIAL_PRODUCTS: Product[] = [
   { id: 'p5', sku: 'TAZ-002', name: 'Taza blanca ovejas negras', category: 'Mercancía', stock: 30, amazonStock: 0, amazonEnabled: false, minStock: 5, price: 150 }
 ];
 
-export const APP_CREDENTIALS = {
-  email: 'info@horaciomarchand.com',
-  password: 'HMadmin1.'
-};
-
-export const AUTHORIZED_USER = {
-  id: 'u1',
-  name: 'Horacio Marchand - Administrador'
-};
-
 export const CATEGORIES = ['Libros', 'Mercancía', 'Bundle', 'Papelería', 'Electrónica', 'Otros'];
