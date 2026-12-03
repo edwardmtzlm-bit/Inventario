@@ -5,8 +5,18 @@ Reemplaza el control manual en Excel por una aplicación que registra cada movim
 usuario y fecha, controla órdenes de salida con QR y firma digital, separa el inventario
 enviado a Amazon y genera reportes por periodo.
 
-**Aplicación en línea:** https://inventario-beryl.vercel.app
-**Versión:** 1.0.0 — ver [Releases](../../releases)
+**Versión:** 1.0.0
+
+### Enlaces del proyecto
+
+| Recurso | Enlace |
+|---|---|
+| Aplicación en línea | https://inventario-beryl.vercel.app |
+| Video demostrativo | https://youtu.be/Pqq-UW9Hm-Y |
+| Importador Java (estado del servicio) | https://inventario-importador.onrender.com/api/salud |
+| Versión v1.0.0 con el JAR | https://github.com/edwardmtzlm-bit/Inventario/releases/tag/v1.0.0 |
+| Integración continua (GitHub Actions) | https://github.com/edwardmtzlm-bit/Inventario/actions |
+| Tablero Kanban (Zube) | https://zube.io/edwardmtzlm-bit/inventario-horacio-marchand/w/workspace-1/kanban |
 
 ## Tabla de contenidos
 
@@ -141,7 +151,7 @@ curl -H "X-Api-Key: <llave>" -F "archivo=@inventario.xlsx" \
 1. *New → Web Service*, conecta el repositorio.
 2. *Root Directory:* `importador` · *Runtime:* Docker.
 3. Variables de entorno: `SUPABASE_DB_URL`, `SUPABASE_DB_USER`, `SUPABASE_DB_PASSWORD`, `IMPORTADOR_API_KEY`, `ORIGENES_PERMITIDOS`.
-4. Verifica `https://<servicio>.onrender.com/api/salud` → `{"estado":"ok"}`.
+4. Verifica `https://inventario-importador.onrender.com/api/salud` → `{"estado":"ok"}`.
 
 **Ejecución local con el JAR**
 Descarga `importador-x.y.z.jar` desde [Releases](../../releases) y ejecútalo con las mismas variables de entorno:

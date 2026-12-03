@@ -66,7 +66,7 @@ Si cambias la llave del importador, actualízala en **ambos** lugares (`VITE_IMP
 ## 4. Despliegue
 
 - **Aplicación:** cada merge a `main` se publica automáticamente en Vercel.
-- **Importador:** Render reconstruye el contenedor en cada push a `main`. Estado: `https://<servicio>.onrender.com/api/salud`.
+- **Importador:** Render reconstruye el contenedor en cada push a `main`. Estado: `https://inventario-importador.onrender.com/api/salud`.
 - **Versiones:** al crear una etiqueta `vX.Y.Z`, GitHub Actions ejecuta las pruebas y publica el JAR en [Releases](../../../releases).
 
 ## 5. Respaldos
